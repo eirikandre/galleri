@@ -1,0 +1,4 @@
+/target
+# screenshots from local test runs can show private pictures and folder names
+/shots
+.DS_Store

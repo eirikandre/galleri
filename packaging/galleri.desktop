@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Galleri
+Comment=Bla gjennom bilder i mapper og undermapper
+Exec=galleri %f
+Terminal=false
+Categories=Graphics;Photography;Viewer;
+MimeType=inode/directory;image/jpeg;image/png;image/webp;image/gif;image/tiff;

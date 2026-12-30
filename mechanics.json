@@ -1,0 +1,190 @@
+{
+ "version": 1,
+ "values": [
+  {
+   "name": "default thumbnail size",
+   "group": "grid",
+   "value": 512,
+   "unit": "px",
+   "source": "function 0x1000810e8"
+  },
+  {
+   "name": "smallest thumbnail size",
+   "group": "grid",
+   "value": 128,
+   "unit": "px",
+   "source": "function 0x100145018"
+  },
+  {
+   "name": "largest thumbnail size",
+   "group": "grid",
+   "value": 10000,
+   "unit": "px",
+   "source": "function 0x100145018"
+  },
+  {
+   "name": "thumbnail size step",
+   "group": "grid",
+   "value": 16,
+   "unit": "px",
+   "source": "function 0x100145018"
+  },
+  {
+   "name": "enlarge/reduce repeats until layout changes",
+   "group": "grid",
+   "value": true,
+   "source": "function 0x1000810e8"
+  },
+  {
+   "name": "enlarge thumbnails key",
+   "group": "controls",
+   "value": "+",
+   "source": "function 0x10011a234"
+  },
+  {
+   "name": "reduce thumbnails key",
+   "group": "controls",
+   "value": "-",
+   "source": "function 0x10011a234"
+  },
+  {
+   "name": "default thumbnail size key",
+   "group": "controls",
+   "value": "0",
+   "source": "function 0x10011a234"
+  },
+  {
+   "name": "image file types",
+   "group": "files",
+   "value": 41,
+   "unit": "types",
+   "source": "data 0x1002efd38"
+  },
+  {
+   "name": "RAW file types",
+   "group": "files",
+   "value": 30,
+   "unit": "types",
+   "source": "data 0x1002eff70"
+  },
+  {
+   "name": "Fujifilm RAW uses embedded JPEG preview",
+   "group": "files",
+   "value": true,
+   "source": "function 0x10008268c (RAW uses embedded thumbnail)"
+  },
+  {
+   "name": "Nikon RAW uses embedded JPEG preview",
+   "group": "files",
+   "value": true,
+   "source": "function 0x10008268c (RAW uses embedded thumbnail)"
+  },
+  {
+   "name": "RAW shows small embedded thumbnail first",
+   "group": "files",
+   "value": true,
+   "source": "function 0x10008268c (RAW uses embedded thumbnail)"
+  },
+  {
+   "name": "thumbnail disk cache",
+   "group": "performance",
+   "value": true,
+   "source": "strings com.hackemist.SDDiskCache 0x100279de6"
+  },
+  {
+   "name": "thumbnail cache size limit",
+   "group": "performance",
+   "value": 2,
+   "unit": "GB",
+   "estimated": true
+  },
+  {
+   "name": "name sort",
+   "group": "sorting",
+   "value": "Finder order (localizedStandardCompare)",
+   "source": "function 0x10016c5cc"
+  },
+  {
+   "name": "sort keys built",
+   "group": "sorting",
+   "value": "name, size, type, created, modified; asc/desc",
+   "source": "function 0x1001165b4"
+  },
+  {
+   "name": "include subfolders by default",
+   "group": "browsing",
+   "value": true,
+   "estimated": true
+  },
+  {
+   "name": "show hidden files by default",
+   "group": "browsing",
+   "value": false,
+   "estimated": true
+  },
+  {
+   "name": "large view zoom step",
+   "group": "viewer",
+   "value": 1.25,
+   "unit": "x",
+   "source": "function 0x10000e220"
+  },
+  {
+   "name": "large view zoom range",
+   "group": "viewer",
+   "value": "0.1-30",
+   "unit": "x",
+   "estimated": true
+  },
+  {
+   "name": "thumbnail decode size",
+   "group": "performance",
+   "value": 512,
+   "unit": "px",
+   "estimated": true
+  },
+  {
+   "name": "large view max texture size",
+   "group": "performance",
+   "value": 4096,
+   "unit": "px",
+   "estimated": true
+  },
+  {
+   "name": "thumbnail layout",
+   "group": "grid",
+   "value": "justified rows keeping each picture's shape",
+   "source": "reference/picture-1.png"
+  },
+  {
+   "name": "file name under thumbnail",
+   "group": "grid",
+   "value": true,
+   "source": "reference/picture-1.png"
+  },
+  {
+   "name": "background colour",
+   "group": "colours",
+   "value": "#2b2b2b",
+   "source": "reference/picture-1.png"
+  },
+  {
+   "name": "sidebar colour",
+   "group": "colours",
+   "value": "#252525",
+   "source": "reference/picture-1.png"
+  },
+  {
+   "name": "selection colour",
+   "group": "colours",
+   "value": "#2a5cdc",
+   "source": "reference/picture-1.png"
+  },
+  {
+   "name": "folder icon colour",
+   "group": "colours",
+   "value": "#4fa6f5",
+   "source": "reference/picture-1.png"
+  }
+ ]
+}

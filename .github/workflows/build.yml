@@ -1,0 +1,77 @@
+name: Build
+
+# Every push builds the app for macOS and Linux (download it under the run's "Artifacts").
+# Pushing a tag like v0.2.0 also puts both files on a release page.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test
+      - name: Build for Apple silicon and Intel
+        run: |
+          cargo build --release --target aarch64-apple-darwin
+          cargo build --release --target x86_64-apple-darwin
+      - name: Make Galleri.app (one app for both kinds of Mac)
+        run: |
+          VERSION=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          APP=dist/Galleri.app/Contents
+          mkdir -p "$APP/MacOS"
+          lipo -create -output "$APP/MacOS/galleri" \
+            target/aarch64-apple-darwin/release/galleri target/x86_64-apple-darwin/release/galleri
+          sed "s/VERSION/$VERSION/g" packaging/Info.plist > "$APP/Info.plist"
+          codesign --force --deep --sign - dist/Galleri.app   # ad-hoc: no Apple account needed
+          ditto -c -k --keepParent dist/Galleri.app dist/Galleri-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Galleri-macos
+          path: dist/Galleri-macos.zip
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Galleri-macos.zip
+
+  linux:
+    # the oldest supported Ubuntu, so the program also starts on older Linux systems
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Libraries for the window and file dialog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev \
+            libxrandr-dev libxi-dev libgl1-mesa-dev libgtk-3-dev libdbus-1-dev pkg-config
+      - run: cargo test
+      - run: cargo build --release
+      - name: Pack
+        run: |
+          mkdir -p dist/galleri
+          cp target/release/galleri packaging/galleri.desktop README.md dist/galleri/
+          tar -C dist -czf dist/Galleri-linux-x86_64.tar.gz galleri
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Galleri-linux-x86_64
+          path: dist/Galleri-linux-x86_64.tar.gz
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Galleri-linux-x86_64.tar.gz
